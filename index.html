@@ -142,6 +142,7 @@
       .meta li { display: flex; justify-content: space-between; gap: 12px; padding: 11px 0; border-top: 1px solid var(--line); }
       .meta li span:last-child { color: var(--text); font-weight: 500; }
       .card .btn { width: 100%; margin-top: 22px; }
+      .tvcode { margin: 8px auto 0; width: fit-content; padding: 8px 18px; border-radius: 14px; font: 700 26px/1.1 ui-monospace, 'SF Mono', Consolas, monospace; letter-spacing: 0.12em; color: #fff; background: rgba(48, 209, 88, 0.12); border: 1px solid rgba(48, 209, 88, 0.35); }
       .hint { margin: 12px 0 0; font-size: 12px; line-height: 1.5; color: var(--faint); text-align: center; }
       code { font-family: ui-monospace, 'SF Mono', Consolas, monospace; font-size: 12px; color: var(--text); background: rgba(255, 255, 255, 0.06); padding: 2px 6px; border-radius: 6px; word-break: break-all; }
       .status { margin-top: 20px; text-align: center; font-size: 15px; color: #ff453a; }
@@ -372,7 +373,8 @@
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M5 21h14"/></svg>
                 <span>Download APK</span>
               </a>
-              <p class="hint">On Android TV: open the free “Downloader” app and enter<br /><code id="apk-tv-url">this page’s address</code></p>
+              <p class="hint">On Android TV &amp; Fire TV: open the free “Downloader” app and enter the code</p>
+              <div class="tvcode" aria-label="Downloader code 5534106">5534106</div>
             </article>
           </div>
 
@@ -410,7 +412,7 @@
             </details>
             <details>
               <summary>How do I install it on Android TV or a TV box?</summary>
-              <p>Install the free “Downloader” app from your TV’s app store, type in this page’s address and download the APK. Allow Downloader to install apps when your TV asks.</p>
+              <p>Install the free “Downloader” app from your TV’s app store, open it and enter the code <b>5534106</b>. It always downloads the newest version. Allow Downloader to install apps when your TV asks.</p>
             </details>
             <details>
               <summary>How do updates work?</summary>
@@ -463,7 +465,6 @@
         var isWindows = /Windows/i.test(ua);
         if (isAndroid) { $('rec-android').classList.remove('hidden'); $('card-android').classList.add('recommended'); $('downloads').prepend($('card-android')); }
         else if (isWindows) { $('rec-windows').classList.remove('hidden'); $('card-windows').classList.add('recommended'); }
-        $('apk-tv-url').textContent = location.href.replace(/[?#].*$/, '');
 
         function size(bytes) {
           if (!bytes) return '–';
