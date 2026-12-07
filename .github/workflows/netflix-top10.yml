@@ -1,0 +1,31 @@
+name: Netflix Top 10 per country
+
+on:
+  schedule:
+    - cron: '17 6 * * *' # daily; Netflix publishes the new week on Tuesdays
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: netflix-top10
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node tools/netflix-top10.mjs
+      - name: Commit if changed
+        run: |
+          git add charts
+          if git diff --cached --quiet; then echo "No change"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update Netflix Top 10 per country"
+          git push
