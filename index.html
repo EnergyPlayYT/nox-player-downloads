@@ -29,7 +29,7 @@
         --font: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Inter', 'Segoe UI Variable Display', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
       }
       * { box-sizing: border-box; }
-      html { scroll-behavior: smooth; }
+      html { scroll-behavior: smooth; overflow-x: clip; }
       html, body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font); -webkit-font-smoothing: antialiased; }
       body { overflow-x: hidden; letter-spacing: -0.01em; }
       a { color: inherit; }
@@ -177,10 +177,60 @@
       footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding: 30px 22px 40px; font-size: 12px; line-height: 1.6; color: var(--faint); }
       footer a { color: var(--muted); }
 
+      /* animated headline + aurora */
+      .grad.flow { background-size: 220% 100%; animation: flow 8s ease-in-out infinite alternate; }
+      @keyframes flow { from { background-position: 0% 50%; } to { background-position: 100% 50%; } }
+      .hero::after { content: ''; position: absolute; left: 50%; top: -120px; width: min(1100px, 100%); height: 700px; transform: translateX(-50%); background: conic-gradient(from 180deg at 50% 50%, rgba(10,132,255,0) 0deg, rgba(10,132,255,.18) 90deg, rgba(94,92,230,.2) 180deg, rgba(48,209,88,.08) 270deg, rgba(10,132,255,0) 360deg); filter: blur(80px); animation: spin 26s linear infinite; pointer-events: none; z-index: -1; }
+      @keyframes spin { to { transform: translateX(-50%) rotate(360deg); } }
+      .hero { isolation: isolate; }
+
+      /* reassurance chips */
+      .chips { position: relative; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 20px auto 0; padding: 0; list-style: none; }
+      .chips li { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; font-size: 13px; color: var(--muted); background: rgba(255,255,255,.04); border: 1px solid var(--line); }
+      .chips svg { width: 14px; height: 14px; color: #30d158; }
+
+      /* facts strip */
+      .facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin: 110px auto 0; max-width: 980px; }
+      .fact { text-align: center; padding: 26px 12px; border-radius: 22px; background: var(--card); border: 1px solid var(--line); }
+      .fact b { display: block; font-size: clamp(34px, 4.6vw, 50px); font-weight: 750; letter-spacing: -.04em; line-height: 1; }
+      .fact span { display: block; margin-top: 8px; font-size: 14px; color: var(--muted); }
+      @media (max-width: 720px) { .facts { grid-template-columns: repeat(2, 1fr); margin-top: 90px; } }
+
+      /* before / after */
+      .ba { display: grid; grid-template-columns: 1fr auto 1.35fr; gap: 22px; align-items: center; margin-top: 48px; }
+      .raw { position: relative; height: 100%; min-height: 300px; border-radius: 22px; padding: 22px; background: #0b0b0c; border: 1px solid var(--line); overflow: hidden; font: 12px/1.75 ui-monospace, 'SF Mono', Consolas, monospace; color: rgba(235,235,245,.42); white-space: pre; }
+      .raw::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 55%; background: linear-gradient(transparent, #0b0b0c); }
+      .raw .k { color: rgba(100,176,255,.55); }
+      .ba-label { display: block; margin-bottom: 12px; font: 600 13px var(--font); color: var(--faint); }
+      .ba-label.good { color: #64b0ff; }
+      .arrow { width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center; background: var(--gradient); box-shadow: 0 0 30px var(--glow); }
+      .arrow svg { width: 24px; height: 24px; }
+      .ba .screen { box-shadow: 0 40px 90px -40px rgba(10,132,255,.6); }
+      @media (max-width: 860px) { .ba { grid-template-columns: 1fr; } .arrow { margin: 0 auto; transform: rotate(90deg); } .raw { min-height: 200px; } }
+
+      /* spotlight on tiles */
+      .tile::before { content: ''; position: absolute; inset: 0; border-radius: inherit; background: radial-gradient(380px circle at var(--mx, 50%) var(--my, -40%), rgba(10,132,255,.16), transparent 60%); opacity: 0; transition: opacity .3s; pointer-events: none; }
+      .tile:hover::before { opacity: 1; }
+
+      /* trial promise */
+      .promise { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 28px auto 0; max-width: 860px; }
+      .promise div { display: flex; gap: 10px; align-items: flex-start; padding: 16px 18px; border-radius: 18px; background: rgba(48,209,88,.06); border: 1px solid rgba(48,209,88,.2); font-size: 14px; line-height: 1.45; color: var(--muted); }
+      .promise b { color: var(--text); font-weight: 600; }
+      .promise svg { width: 18px; height: 18px; flex-shrink: 0; margin-top: 1px; color: #30d158; }
+      @media (max-width: 800px) { .promise { grid-template-columns: 1fr; } }
+
+      /* sticky mobile download bar */
+      .mbar { position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 60; display: none; align-items: center; gap: 12px; padding: 10px 10px 10px 16px; border-radius: 20px; background: rgba(28,28,30,.86); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,.1); box-shadow: 0 20px 40px rgba(0,0,0,.6); transform: translateY(140%); transition: transform .4s cubic-bezier(.2,.8,.2,1); }
+      .mbar.show { transform: none; }
+      .mbar p { margin: 0; flex: 1; font-size: 13px; line-height: 1.3; color: var(--muted); }
+      .mbar p b { display: block; color: var(--text); font-size: 14px; }
+      .mbar .btn { height: 42px; padding: 0 18px; font-size: 15px; }
+      @media (max-width: 720px) { .mbar { display: flex; } footer { padding-bottom: 80px; } }
+
       /* reveal */
       .js .reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.8,.2,1); }
       .js .reveal.in { opacity: 1; transform: none; }
-      @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .js .reveal { opacity: 1; transform: none; transition: none; } * { transition: none !important; } }
+      @media (prefers-reduced-motion: reduce) { .grad.flow, .hero::after { animation: none; } html { scroll-behavior: auto; } .js .reveal { opacity: 1; transform: none; transition: none; } * { transition: none !important; } }
     </style>
     <script>document.documentElement.classList.add('js');</script>
   </head>
@@ -203,8 +253,8 @@
       <section class="hero">
         <div class="wrap">
           <span class="pill"><span class="dot" id="dot"></span><span id="versionBadge">Checking latest version…</span></span>
-          <h1>Your playlist.<br /><span class="grad">Beautifully played.</span></h1>
-          <p class="lead">Live TV, movies and series from your own IPTV playlist – in one fast, beautiful player for your PC, phone and TV.</p>
+          <h1>Your playlist.<br /><span class="grad flow">Beautifully played.</span></h1>
+          <p class="lead">Turn a messy IPTV playlist into a living room you actually enjoy: live TV, movies and series – sorted, with posters, on your PC, phone and TV.</p>
           <div class="hero-cta">
             <a class="btn" id="heroBtn" href="#download">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M5 21h14"/></svg>
@@ -212,7 +262,12 @@
             </a>
             <a class="btn ghost" href="#features">See what it can do</a>
           </div>
-          <p class="assure"><b>7 days free</b> · no account · no credit card</p>
+          <ul class="chips">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>7 days free, every feature</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>No account</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>No credit card</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Nothing to cancel</li>
+          </ul>
         </div>
 
         <div class="showcase reveal">
@@ -221,7 +276,7 @@
             <div class="fade-bottom"></div>
           </div>
           <div class="phone">
-            <img src="img/phone.jpg" width="780" height="1688" alt="Nox Player on a phone" />
+            <img src="img/phone-live.jpg" width="780" height="1688" alt="Live TV in Nox Player on a phone" />
           </div>
         </div>
       </section>
@@ -231,6 +286,45 @@
           <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h7"/><path d="m16 16 2 2 4-4"/></svg></div>
           <p><b>Bring your own playlist.</b> Nox Player is a player – it doesn't come with channels or movies. Add the M3U link, M3U file or Xtream Codes login from your provider and everything appears neatly sorted.</p>
         </div>
+
+        <div class="facts">
+          <div class="fact reveal"><b class="grad">3</b><span>kinds of screens: PC, phone, TV</span></div>
+          <div class="fact reveal"><b class="grad">11</b><span>languages built in</span></div>
+          <div class="fact reveal"><b class="grad">7</b><span>days free – all features</span></div>
+          <div class="fact reveal"><b class="grad">3</b><span>steps until you watch</span></div>
+        </div>
+
+        <!-- ================= Before / after ================= -->
+        <section class="block">
+          <div class="center reveal">
+            <div class="eyebrow">Why Nox Player</div>
+            <h2>From a wall of text<br />to <span class="grad">your own streaming app.</span></h2>
+            <p class="sub">A playlist is just thousands of lines. Nox Player reads them and builds a home screen, a TV guide and a movie library out of it.</p>
+          </div>
+          <div class="ba">
+            <div class="reveal">
+              <span class="ba-label">Your playlist file</span>
+              <div class="raw" aria-hidden="true"><span class="k">#EXTM3U</span>
+<span class="k">#EXTINF:-1</span> group-title="News",Channel 1 HD
+http://provider.example/live/1.ts
+<span class="k">#EXTINF:-1</span> group-title="Sport",Channel 2 FHD
+http://provider.example/live/2.ts
+<span class="k">#EXTINF:-1</span> group-title="Movies",Some Movie (2021)
+http://provider.example/movie/3.mkv
+<span class="k">#EXTINF:-1</span> group-title="Kids",Channel 4
+http://provider.example/live/4.ts
+<span class="k">#EXTINF:-1</span> group-title="Series",Show S01 E01
+http://provider.example/series/5.mkv
+<span class="k">#EXTINF:-1</span> group-title="News",Channel 6
+…</div>
+            </div>
+            <div class="arrow reveal" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></div>
+            <div class="reveal">
+              <span class="ba-label good">In Nox Player</span>
+              <div class="screen"><img src="img/series.jpg" width="1920" height="1200" loading="lazy" alt="The same content in Nox Player as a series library with posters" /></div>
+            </div>
+          </div>
+        </section>
 
         <!-- ================= Features ================= -->
         <section class="block" id="features">
@@ -336,7 +430,12 @@
           <div class="center reveal">
             <div class="eyebrow">Download</div>
             <h2>Try it free for 7 days.</h2>
-            <p class="sub">No account, no credit card. Like it? Get a license key on our Discord.</p>
+            <p class="sub">Every feature is unlocked during the trial. Like it? Get a license key on our Discord.</p>
+          </div>
+          <div class="promise reveal">
+            <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span><b>Starts by itself.</b> Install, open, watch – no sign-up.</span></div>
+            <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span><b>No payment details.</b> We never ask for a card.</span></div>
+            <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span><b>Nothing to cancel.</b> After 7 days the app just asks for a key.</span></div>
           </div>
 
           <div id="status" class="status hidden"></div>
@@ -423,8 +522,8 @@
 
         <!-- ================= Final CTA ================= -->
         <section class="final reveal">
-          <h2>Ready when you are.</h2>
-          <p class="sub">Download Nox Player and watch your playlist the way it should look.</p>
+          <h2>Tonight could look <span class="grad flow">a lot better.</span></h2>
+          <p class="sub">Download Nox Player, add your playlist and see the difference in three minutes. Free for 7 days.</p>
           <div class="hero-cta">
             <a class="btn" href="#download">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M5 21h14"/></svg>
@@ -435,6 +534,11 @@
         </section>
       </div>
     </main>
+
+    <div class="mbar" id="mbar" aria-hidden="true">
+      <p><b>Nox Player</b>7 days free · no account</p>
+      <a class="btn" href="#download" tabindex="-1">Download</a>
+    </div>
 
     <footer>
       <div class="wrap">
@@ -457,6 +561,24 @@
           els.forEach(function (el) { io.observe(el); });
         } else {
           els.forEach(function (el) { el.classList.add('in'); });
+        }
+
+        // Spotlight that follows the pointer on feature tiles
+        document.querySelectorAll('.tile').forEach(function (t) {
+          t.addEventListener('pointermove', function (e) {
+            var r = t.getBoundingClientRect();
+            t.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+            t.style.setProperty('--my', (e.clientY - r.top) + 'px');
+          });
+        });
+
+        // Mobile: small download bar once the hero is out of view, hidden again at the download section
+        var mbar = $('mbar'), heroEl = document.querySelector('.hero'), dlEl = $('download');
+        if ('IntersectionObserver' in window && mbar) {
+          var heroGone = false, dlVisible = false;
+          var sync = function () { var on = heroGone && !dlVisible; mbar.classList.toggle('show', on); mbar.setAttribute('aria-hidden', on ? 'false' : 'true'); };
+          new IntersectionObserver(function (e) { heroGone = !e[0].isIntersecting; sync(); }).observe(heroEl.querySelector('.hero-cta'));
+          new IntersectionObserver(function (e) { dlVisible = e[0].isIntersecting; sync(); }).observe(dlEl);
         }
 
         // Device detection: matching download first and on the hero button
